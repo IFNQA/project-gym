@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نادي القوة — التطبيق الرياضي المتكامل</title>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --surface: #121a2b;
+      --surface-2: #182338;
+      --text: #f3f6fb;
+      --muted: #9fb0c7;
+      --accent: #00d2b8;
+      --accent-2: #38bdf8;
+      --gold: #f5b942;
+      --danger: #f87171;
+      --ok: #34d399;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: "Tahoma", "Arial", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      background:
+        radial-gradient(circle at top right, rgba(0, 210, 184, 0.14), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hidden { display: none !important; }
+
+    .auth-wrapper {
+      min-height: 88vh;
+      display: grid;
+      place-items: center;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand-title { font-size: 22px; font-weight: bold; }
+    .brand-sub { font-size: 14px; color: var(--muted); }
+
+    .field { margin-bottom: 14px; }
+    label { display: block; margin-bottom: 6px; font-size: 14px; color: var(--muted); }
+
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06131a;
+      width: 100%;
+    }
+
+    .btn-accent:hover { opacity: 0.92; }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 14px;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .user-info { display: flex; align-items: center; gap: 12px; }
+    .user-email { color: var(--muted); font-size: 14px; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 210, 184, 0.2), rgba(56, 189, 248, 0.2));
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    h2 { margin: 0 0 14px 0; font-size: 20px; }
+    h3 { margin: 0 0 8px 0; font-size: 17px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-label { font-size: 13px; color: var(--muted); display: block; }
+    .stat-val { font-size: 20px; font-weight: bold; margin-top: 4px; display: block; }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .badge-ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+    .badge-warn { background: rgba(245, 185, 66, 0.18); color: var(--gold); }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .row-actions select, .row-actions button { width: auto; }
+
+    .feedback {
+      margin-top: 10px;
+      color: var(--accent);
+      font-size: 14px;
+      min-height: 20px;
+    }
+
+    .session-card, .tip-card, .exercise-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .session-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .time-tag {
+      background: rgba(0, 210, 184, 0.15);
+      color: var(--accent);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .svg-box {
+      background: #0d1424;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .goal-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .goal-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .result-box {
+      background: linear-gradient(135deg, rgba(0, 210, 184, 0.12), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(0, 210, 184, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section id="loginView" class="auth-wrapper">
+      <div class="auth-card">
+        <div class="brand-row">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="14" fill="#182338"/>
+            <rect x="8" y="16" width="5" height="16" rx="2" fill="#00d2b8"/>
+            <rect x="14" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/>
+            <rect x="18" y="22" width="12" height="4" rx="2" fill="#f3f6fb"/>
+            <rect x="30" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/>
+            <rect x="35" y="16" width="5" height="16" rx="2" fill="#00d2b8"/>
+          </svg>
+          <div>
+            <div class="brand-title">نادي القوة الرياضي</div>
+            <div class="brand-sub">تسجيل الدخول لمتابعة اشتراكك وتدريبك</div>
+          </div>
+        </div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="field">
+            <label for="emailInput">البريد الإلكتروني</label>
+            <input type="email" id="emailInput" placeholder="member@gym.sa" required />
+          </div>
+          <div class="field">
+            <label for="passwordInput">كلمة المرور</label>
+            <input type="password" id="passwordInput" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn-accent">دخول إلى التطبيق</button>
+          <div id="loginError" class="error-msg"></div>
+        </form>
+      </div>
+    </section>
+
+    <main id="appView" class="hidden">
+      <header class="topbar">
+        <div class="user-info">
+          <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="12" fill="#182338"/>
+            <circle cx="24" cy="17" r="6" fill="#00d2b8"/>
+            <path d="M12 37c0-6.2 5.4-10 12-10s12 3.8 12 10" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <strong>أهلاً بك في نادي القوة</strong>
+            <div id="userEmailDisplay" class="user-email"></div>
+          </div>
+        </div>
+        <button class="btn-danger" onclick="handleLogout()">تسجيل الخروج</button>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tabSub', this)">الاشتراك وأوقات التدريب</button>
+        <button class="tab-btn" onclick="switchTab('tabExercises', this)">التمارين وفوائدها</button>
+        <button class="tab-btn" onclick="switchTab('tabTips', this)">أشياء مفيدة للجسم</button>
+        <button class="tab-btn" onclick="switchTab('tabGoals', this)">أهدافي وحاسبة الجسم</button>
+      </nav>
+
+      <section id="tabSub">
+        <div class="card">
+          <div class="svg-box" style="justify-content: start; padding: 14px 18px;">
+            <svg width="100%" height="90" viewBox="0 0 800 90" fill="none">
+              <rect width="800" height="90" rx="12" fill="#121c30"/>
+              <circle cx="670" cy="45" r="32" fill="rgba(0,210,184,0.14)"/>
+              <circle cx="720" cy="45" r="22" fill="rgba(56,189,248,0.14)"/>
+              <rect x="28" y="26" width="8" height="38" rx="3" fill="#00d2b8"/>
+              <rect x="40" y="32" width="6" height="26" rx="2" fill="#38bdf8"/>
+              <rect x="46" y="41" width="26" height="8" rx="3" fill="#f3f6fb"/>
+              <rect x="72" y="32" width="6" height="26" rx="2" fill="#38bdf8"/>
+              <rect x="82" y="26" width="8" height="38" rx="3" fill="#00d2b8"/>
+              <text x="115" y="42" fill="#f3f6fb" font-size="20" font-family="Tahoma, Arial">تابع اشتراكك وجدولك اليومي بوضوح</text>
+              <text x="115" y="65" fill="#9fb0c7" font-size="14" font-family="Tahoma, Arial">مواعيد دقيقة • تجميد مرن • تجربة قراءة مريحة</text>
+            </svg>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <h2 style="margin:0;">حالة الاشتراك وموعد الانتهاء</h2>
+            <span id="subBadge" class="badge badge-ok">الاشتراك ساري</span>
+          </div>
+
+          <div class="grid-3">
+            <div class="stat-box">
+              <span class="stat-label">الباقة الحالية</span>
+              <span id="planText" class="stat-val">اشتراك شهري متكامل</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">موعد انتهاء الاشتراك</span>
+              <span id="endDateText" class="stat-val">2026-12-20</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">الأيام المتبقية</span>
+              <span id="daysLeftText" class="stat-val">12 يوم</span>
+            </div>
+          </div>
+
+          <div class="row-actions">
+            <button class="btn-ghost" onclick="renewSub()">تجديد ٣٠ يوماً</button>
+            <select id="freezeDays">
+              <option value="3">تجميد ٣ أيام</option>
+              <option value="5">تجميد ٥ أيام</option>
+              <option value="10">تجميد ١٠ أيام</option>
+            </select>
+            <button class="btn-ghost" onclick="freezeSub()">تطبيق التجميد</button>
+          </div>
+          <div id="subFeedback" class="feedback"></div>
+        </div>
+
+        <div class="card">
+          <h2>أوقات التدريب اليومية</h2>
+          <div id="sessionsList"></div>
+        </div>
+      </section>
+
+      <section id="tabExercises" class="hidden">
+        <div class="card">
+          <h2>التمارين وفوائدها على الجسم</h2>
+          <div id="exercisesList" class="grid-2"></div>
+        </div>
+      </section>
+
+      <section id="tabTips" class="hidden">
+        <div class="card">
+          <h2>أشياء مفيدة للجسم</h2>
+          <div id="tipsList" class="grid-2"></div>
+        </div>
+      </section>
+
+      <section id="tabGoals" class="hidden">
+        <div class="card">
+          <h2>أهدافي</h2>
+          <div id="goalsList"></div>
+          <div class="row-actions">
+            <input type="text" id="newGoalInput" placeholder="اكتب هدفاً جديداً مثل: شرب ٣ لتر ماء يومياً" style="max-width:360px;" />
+            <button class="btn-ghost" onclick="addGoal()">إضافة هدف</button>
+          </div>
+          <div id="goalsFeedback" class="feedback"></div>
+        </div>
+
+        <div class="card">
+          <h2>حاسبة الجسم ونسبة الدهون المثالية</h2>
+          <form onsubmit="calculateBodyStats(event)">
+            <div class="grid-2">
+              <div class="field">
+                <label for="genderInput">الجنس</label>
+                <select id="genderInput">
+                  <option value="male">ذكر</option>
+                  <option value="female">أنثى</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ageInput">العمر (سنة)</label>
+                <input type="number" id="ageInput" min="12" max="90" value="22" required />
+              </div>
+              <div class="field">
+                <label for="heightInput">الطول (سم)</label>
+                <input type="number" id="heightInput" min="120" max="230" value="175" required />
+              </div>
+              <div class="field">
+                <label for="weightInput">الوزن الحالي (كجم)</label>
+                <input type="number" id="weightInput" min="35" max="250" step="0.1" value="78" required />
+              </div>
+            </div>
+            <button type="submit" class="btn-accent" style="max-width:260px;">احسب الجسم المثالي</button>
+          </form>
+
+          <div id="bodyResult" class="result-box hidden"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let subData = {
+      plan: "اشتراك شهري متكامل",
+      endDate: "2026-12-20"
+    };
+
+    const trainingTimes = [
+      { title: "تمارين الحديد وتقوية العضلات", coach: "كابتن طارق", hall: "صالة القوة", start: "16:00", end: "17:30" },
+      { title: "كارديو وحرق الدهون", coach: "كابتن سامي", hall: "صالة اللياقة", start: "18:00", end: "19:00" },
+      { title: "إطالة واستشفاء عضلي", coach: "كابتن فهد", hall: "صالة المرونة", start: "20:00", end: "20:45" }
+    ];
+
+    const exercisesData = [
+      {
+        title: "تمرين السكوات (القرفصاء)",
+        benefit: "يقوّي عضلات الفخذين والمؤخرة وأسفل الظهر، ويرفع كفاءة التوازن وحرق السعرات.",
+        svg: '<svg width="90" height="75" viewBox="0 0 90 75" fill="none"><circle cx="45" cy="14" r="7" fill="#00d2b8"/><path d="M45 22v17l-14 13v14M45 39l14 13v14" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 28h28" stroke="#f5b942" stroke-width="4" stroke-linecap="round"/></svg>'
+      },
+      {
+        title: "تمرين الضغط (Push-ups)",
+        benefit: "يقوّي عضلات الصدر والكتفين الأمامية والذراعين الخلفية وعضلات الجذع الأساسية.",
+        svg: '<svg width="90" height="75" viewBox="0 0 90 75" fill="none"><circle cx="68" cy="34" r="6" fill="#00d2b8"/><path d="M62 39L36 47L16 54" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><path d="M52 42v16M36 47v11" stroke="#f5b942" stroke-width="4" stroke-linecap="round"/></svg>'
+      },
+      {
+        title: "تمرين البلانك (Plank)",
+        benefit: "يعزّز ثبات عضلات البطن وأسفل الظهر ويحسّن استقامة القوام ويقلل آلام الظهر.",
+        svg: '<svg width="90" height="75" viewBox="0 0 90 75" fill="none"><circle cx="68" cy="38" r="6" fill="#00d2b8"/><path d="M62 43L20 52" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/><path d="M54 45v13M20 52v6" stroke="#f5b942" stroke-width="4" stroke-linecap="round"/></svg>'
+      },
+      {
+        title: "الجري والكارديو السريع",
+        benefit: "يقوّي عضلة القلب والرئتين، ويرفع التحمل الهوائي ويساعد في تحسين نسبة الدهون.",
+        svg: '<svg width="90" height="75" viewBox="0 0 90 75" fill="none"><circle cx="52" cy="14" r="6.5" fill="#00d2b8"/><path d="M50 22l-8 16 14 9-6 18M42 38l-15 6-6 12" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M47 26l14 7M45 27l-11 6" stroke="#f5b942" stroke-width="3.5" stroke-linecap="round"/></svg>'
+      }
+    ];
+
+    const tipsData = [
+      { title: "شرب الماء بانتظام", text: "الحفاظ على ترطيب الجسم قبل وأثناء وبعد التمرين يرفع الأداء العضلي ويقلل التعب والإجهاد." },
+      { title: "البروتين والتغذية المتوازنة", text: "توفير بروتين كافٍ وكربوهيدرات صحية يساعد على بناء الألياف العضلية واستشفائها بعد التمارين." },
+      { title: "النوم الكافي (٧ إلى ٩ ساعات)", text: "النوم العميق هو الوقت الأساسي لاستشفاء العضلات وتوازن الهرمونات والنشاط اليومي." },
+      { title: "الإحماء والإطالة", text: "إحماء ٥–١٠ دقائق قبل التمرين يهيئ المفاصل، والإطالة بعده تقلل الشد العضلي وتزيد المرونة." }
+    ];
+
+    let goalsData = [
+      { text: "الالتزام بحضور ٤ حصص تدريبية أسبوعياً", done: true },
+      { text: "الوصول إلى نسبة الدهون المثالية خلال شهرين", done: false },
+      { text: "زيادة القوة والتحمل في تمارين الجزء العلوي والسفلي", done: false }
+    ];
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value.trim();
+      const errorEl = document.getElementById("loginError");
+
+      if (!email.includes("@") || password.length < 4) {
+        errorEl.textContent = "يرجى إدخال بريد إلكتروني صحيح وكلمة مرور من ٤ أحرف على الأقل.";
+        return;
+      }
+
+      errorEl.textContent = "";
+      document.getElementById("userEmailDisplay").textContent = email;
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+
+      renderSubscription();
+      renderSessions();
+      renderExercises();
+      renderTips();
+      renderGoals();
+    }
+
+    function handleLogout() {
+      document.getElementById("passwordInput").value = "";
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    }
+
+    function switchTab(tabId, btn) {
+      ["tabSub", "tabExercises", "tabTips", "tabGoals"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(tabId).classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function calcDaysLeft(dateStr) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const end = new Date(dateStr + "T00:00:00");
+      return Math.ceil((end - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function addDays(dateStr, days) {
+      const d = new Date(dateStr + "T00:00:00");
+      d.setDate(d.getDate() + Number(days));
+      return d.toISOString().split("T")[0];
+    }
+
+    function formatTimeAr(time24) {
+      const parts = time24.split(":");
+      let hour = Number(parts[0]);
+      const min = parts[1];
+      const period = hour >= 12 ? "م" : "ص";
+      hour = hour % 12 || 12;
+      return `${hour}:${min} ${period}`;
+    }
+
+    function renderSubscription() {
+      const left = calcDaysLeft(subData.endDate);
+      const badge = document.getElementById("subBadge");
+      document.getElementById("planText").textContent = subData.plan;
+      document.getElementById("endDateText").textContent = subData.endDate;
+
+      if (left < 0) {
+        document.getElementById("daysLeftText").textContent = "منتهي";
+        badge.textContent = "اشتراك منتهٍ";
+        badge.className = "badge badge-warn";
+      } else if (left <= 7) {
+        document.getElementById("daysLeftText").textContent = `${left} أيام`;
+        badge.textContent = "ينتهي قريباً";
+        badge.className = "badge badge-warn";
+      } else {
+        document.getElementById("daysLeftText").textContent = `${left} يوم`;
+        badge.textContent = "الاشتراك ساري";
+        badge.className = "badge badge-ok";
+      }
+    }
+
+    function renewSub() {
+      subData.endDate = addDays(subData.endDate, 30);
+      renderSubscription();
+      document.getElementById("subFeedback").textContent = "تم تجديد الاشتراك لمدة ٣٠ يوماً وتحديث موعد الانتهاء.";
+    }
+
+    function freezeSub() {
+      const days = Number(document.getElementById("freezeDays").value);
+      subData.endDate = addDays(subData.endDate, days);
+      renderSubscription();
+      document.getElementById("subFeedback").textContent = `تم تجميد الاشتراك ${days} أيام وتمديد تاريخ الانتهاء تلقائياً.`;
+    }
+
+    function renderSessions() {
+      const box = document.getElementById("sessionsList");
+      box.innerHTML = trainingTimes.map((s) => `
+        <div class="session-card">
+          <div>
+            <h3>${s.title}</h3>
+            <div class="muted">المدرب: ${s.coach} — ${s.hall}</div>
+          </div>
+          <div class="time-tag">من ${formatTimeAr(s.start)} إلى ${formatTimeAr(s.end)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderExercises() {
+      const box = document.getElementById("exercisesList");
+      box.innerHTML = exercisesData.map((ex) => `
+        <div class="exercise-card">
+          <div class="svg-box">${ex.svg}</div>
+          <h3>${ex.title}</h3>
+          <p class="muted" style="margin:0;">${ex.benefit}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderTips() {
+      const box = document.getElementById("tipsList");
+      box.innerHTML = tipsData.map((t) => `
+        <div class="tip-card">
+          <h3 style="color:var(--accent);">${t.title}</h3>
+          <p class="muted" style="margin:0;">${t.text}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderGoals() {
+      const box = document.getElementById("goalsList");
+      box.innerHTML = goalsData.map((g, idx) => `
+        <label class="goal-item">
+          <input type="checkbox" ${g.done ? "checked" : ""} onchange="toggleGoal(${idx})" />
+          <span style="${g.done ? "text-decoration:line-through; color:var(--muted);" : ""}">${g.text}</span>
+        </label>
+      `).join("");
+    }
+
+    function toggleGoal(idx) {
+      goalsData[idx].done = !goalsData[idx].done;
+      renderGoals();
+    }
+
+    function addGoal() {
+      const input = document.getElementById("newGoalInput");
+      const text = input.value.trim();
+      const feedback = document.getElementById("goalsFeedback");
+      if (!text) {
+        feedback.textContent = "اكتب نص الهدف أولاً.";
+        return;
+      }
+      goalsData.push({ text: text, done: false });
+      input.value = "";
+      feedback.textContent = "تمت إضافة الهدف بنجاح.";
+      renderGoals();
+    }
+
+    function calculateBodyStats(event) {
+      event.preventDefault();
+      const gender = document.getElementById("genderInput").value;
+      const age = Number(document.getElementById("ageInput").value);
+      const heightCm = Number(document.getElementById("heightInput").value);
+      const weight = Number(document.getElementById("weightInput").value);
+
+      const heightM = heightCm / 100;
+      const bmi = weight / (heightM * heightM);
+      const idealWeight = (22 * heightM * heightM).toFixed(1);
+      const diffWeight = (weight - Number(idealWeight)).toFixed(1);
+
+      const genderFactor = gender === "male" ? 1 : 0;
+      const estBodyFat = Math.max(5, (1.20 * bmi + 0.23 * age - 10.8 * genderFactor - 5.4)).toFixed(1);
+      const idealBodyFatRange = gender === "male" ? "١٠٪ – ٢٠٪" : "١٨٪ – ٢٨٪";
+
+      let statusText = "وزن مثالي وصحي";
+      if (bmi < 18.5) statusText = "أقل من الوزن الطبيعي (يُنصح بزيادة صحية)";
+      else if (bmi >= 25 && bmi < 30) statusText = "زيادة وزن بسيطة (مناسب للتحسين التدريجي)";
+      else if (bmi >= 30) statusText = "زيادة وزن واضحة (يُنصح بخطة تدريبية وغذائية منتظمة)";
+
+      let diffText = "أنت قريب جداً من الوزن المثالي أو ضمنه.";
+      if (Number(diffWeight) > 0.5) diffText = `تحتاج لتنزيل حوالي ${diffWeight} كجم للوصول للوزن المثالي.`;
+      else if (Number(diffWeight) < -0.5) diffText = `تحتاج لزيادة حوالي ${Math.abs(Number(diffWeight))} كجم للوصول للوزن المثالي.`;
+
+      const box = document.getElementById("bodyResult");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <h3 style="color:var(--accent); margin-bottom:10px;">نتيجة تحليل الجسم</h3>
+        <div class="grid-3">
+          <div class="stat-box">
+            <span class="stat-label">الوزن المثالي التقديري</span>
+            <span class="stat-val">${idealWeight} كجم</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">نسبة الدهون المثالية</span>
+            <span class="stat-val">${idealBodyFatRange}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">تقدير نسبة الدهون الحالية</span>
+            <span class="stat-val">${estBodyFat}٪</span>
+          </div>
+        </div>
+        <p style="margin:12px 0 4px 0;"><strong>حالة الجسم:</strong> ${statusText}</p>
+        <p class="muted" style="margin:0;">${diffText} (مؤشر الكتلة BMI: ${bmi.toFixed(1)})</p>
+      `;
+    }
+  </script>
+</body>
+</html>
